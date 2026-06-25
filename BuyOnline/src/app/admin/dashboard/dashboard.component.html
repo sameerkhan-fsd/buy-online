@@ -1,0 +1,138 @@
+<!-- <div class="container-fluid">
+    <div class="row">
+            <div class="col-12 col-md-10">
+                <div class="row">
+                    <div class="col-2">
+                        <div class="sidebar-wrapper">
+                            <nav id="sidebar">
+                                <ul class="list-unstyled components">
+                                <li>
+                                    <a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                                </li>
+                        
+                                <li>
+                                    <a href="#productSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle"><i
+                                        class="fab fa-product-hunt"></i> Products</a>
+                                    <ul class="collapse list-unstyled" id="productSubmenu">
+                                        <li>
+                                        <a href="#"><i class="fas fa-clipboard-list"></i> All</a>
+                                        </li>
+                        
+                                        <li>
+                                        <a href="#"><i class="fas fa-plus"></i> Create</a>
+                                        </li>
+                                    </ul>
+                                </li>
+            
+                                <li>
+                                    <a href="#"><i class="fas fa-shopping-basket"></i> Orders</a>
+                                </li>
+            
+                                <li>
+                                    <a href="#"><i class="fas fa-users"></i> Users</a>
+                                </li>
+                        
+                            </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-13">
+                <h1 class="my-4">Dashboard</h1>
+                        <div class="row pr-4">
+                            <div class="col-xl-12 col-sm-12 mb-3">
+                                <div class="card text-white bg-primary o-hidden h-100">
+                                    <div class="card-body">
+                                        <div class="text-center card-font-size">Total Amount<br /> <b>$3425</b>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row pr-4">
+                            <div class="col-xl-3 col-sm-6 mb-3">
+                                <div class="card text-white bg-success o-hidden h-100">
+                                    <div class="card-body">
+                                        <div class="text-center card-font-size">Products<br /> <b>23</b></div>
+                                    </div>
+                                    <a class="card-footer text-white clearfix small z-1" to="/admin/products">
+                                        <span class="float-left">View Details</span>
+                                        <span class="float-right">
+                                            <i class="fa fa-angle-right"></i>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+
+
+                            <div class="col-xl-3 col-sm-6 mb-3">
+                                <div class="card text-white bg-danger o-hidden h-100">
+                                    <div class="card-body">
+                                        <div class="text-center card-font-size">Orders<br /> <b>345</b></div>
+                                    </div>
+                                    <a class="card-footer text-white clearfix small z-1" to="/admin/orders">
+                                        <span class="float-left">View Details</span>
+                                        <span class="float-right">
+                                            <i class="fa fa-angle-right"></i>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+
+
+                            <div class="col-xl-3 col-sm-6 mb-3">
+                                <div class="card text-white bg-info o-hidden h-100">
+                                    <div class="card-body">
+                                        <div class="text-center card-font-size">Users<br /> <b>55</b></div>
+                                    </div>
+                                    <a class="card-footer text-white clearfix small z-1" href="/admin/users">
+                                        <span class="float-left">View Details</span>
+                                        <span class="float-right">
+                                            <i class="fa fa-angle-right"></i>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+
+
+                            <div class="col-xl-3 col-sm-6 mb-3">
+                                <div class="card text-white bg-warning o-hidden h-100">
+                                    <div class="card-body">
+                                        <div class="text-center card-font-size">Out of Stock<br /> <b>10</b></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+            </div>
+        </div>
+</div> -->
+
+
+
+
+
+<div class="dashboard">
+    <h2>Admin Dashboard</h2>
+    <div class="stats">
+      <div class="stat-card">
+        <h3>Total Sales</h3>
+        <p>{{ totalSales | currency }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Orders</h3>
+        <p>{{ totalOrders }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Products</h3>
+        <p>{{ totalProducts }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total Users</h3>
+        <p>{{ totalUsers }}</p>
+      </div>
+    </div>
+  </div>
+  

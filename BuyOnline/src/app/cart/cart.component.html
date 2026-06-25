@@ -1,0 +1,112 @@
+<!-- <div class="cart-container">
+    <div class="cart-container__empty" *ngIf="cartData.products.length === 0">
+      Your cart is empty.
+    </div>
+    <div class="cart-container__list" *ngIf="cartData.products.length > 0">
+      <header class="list-header">
+        <h2>Cart</h2>
+      </header>
+      <div
+        class="list-item"
+        *ngFor="let product of cartData.products; index as i"
+        [ngStyle]="{ border: i === cartData.products.length - 1 && 'none' }"
+      >
+        <div class="list-item__remove" (click)="removeCartItem(product.id)">
+          X
+        </div>
+        <div class="list-item__image">
+          <img [src]="product.image" alt="" />
+        </div>
+        <div class="list-item__details">
+          <div class="title">{{ product.title }}</div>
+          <div class="price">{{ product.price | currency: "USD" }}</div>
+          <div class="cta">
+            <nz-input-number
+              [(ngModel)]="product.quantity"
+              [nzMin]="product.maxQuantity > 0 ? 1 : 0"
+              [nzMax]="product.maxQuantity > 0 ? product.maxQuantity : 0"
+              [nzStep]="1"
+              (ngModelChange)="updateCart(product.id, product.quantity)"
+            ></nz-input-number>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cart-container__total">
+      <div class="price">
+        <span>
+          <h3>Total amount</h3>
+          <h2>{{ cartData.total | currency: "USD" }}</h2></span
+        >
+        <span>
+          <h3>Total items</h3>
+          <h2>{{ cartData.products.length }}</h2>
+        </span>
+      </div>
+      <div class="cta">
+        <button
+          nz-button
+          nzType="primary"
+          routerLink="/checkout"
+          [disabled]="cartData.products.length === 0"
+        >
+          Checkout
+        </button>
+        <button nz-button routerLink="/">Back to shopping</button>
+      </div>
+    </div>
+  </div>
+   -->
+
+<div class="container container-fluid">
+  <h2 class="mt-5">Your Cart: <b>{{cartItems.length}} items</b></h2>
+
+  <div class="row d-flex justify-content-between">
+    <div class="col-12 col-lg-8">
+      <hr />
+      <div class="cart-item" *ngFor="let product of cartItems">
+        <div class="row">
+          <div class="col-4 col-lg-3">
+            <!-- <img src="./images/products/1.jpg" alt="Laptop" height="90" width="115"> -->
+          </div>
+
+          <div class="col-5 col-lg-3">
+            <a>{{product.name}}</a>
+          </div>
+
+
+          <div class="col-4 col-lg-2 mt-4 mt-lg-0">
+            <p id="card_item_price">₹{{product.price*product.quantity}}</p>
+          </div>
+
+          <div class="col-4 col-lg-3 mt-4 mt-lg-0">
+            <div class="stockCounter d-inline">
+              <span class="btn btn-danger minus" (click)="updateCart(product.id,product.quantity-1)" >-</span>
+              <input type="number" class="form-control count d-inline" value="{{product.quantity}}" readOnly />
+
+              <span class="btn btn-primary plus" (click)="updateCart(product.id,product.quantity+1)">+</span>
+            </div>
+          </div>
+
+          <div class="col-4 col-lg-1 mt-4 mt-lg-0">
+            <i id="delete_cart_item" class="fa fa-trash btn btn-danger"></i>
+          </div>
+
+        </div>
+      </div>
+      <hr />
+    </div>
+
+    <div class="col-12 col-lg-3 my-4">
+      <div id="order_summary">
+        <h4>Order Summary</h4>
+        <hr />
+        <p>Subtotal: <span class="order-summary-values">1 (Units)</span></p>
+        <p>Est. total: <span class="order-summary-values">{{totalPrice}}</span></p>
+
+        <hr />
+        <button id="checkout_btn" class="btn btn-primary btn-block" (click)="BuyProduct(cartItems)" routerLink="/checkout">Check out</button>
+      </div>
+    </div>
+  </div>
+</div>

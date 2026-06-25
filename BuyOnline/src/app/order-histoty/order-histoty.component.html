@@ -1,0 +1,61 @@
+<!-- <div class="order-history-container">
+    <h2>Order History</h2>
+    {{ error }}
+    <nz-table #basicTable [nzData]="orders" *ngIf="orders.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Quantity</th>
+          <th>OrderID</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of basicTable.data">
+          <td>{{ item.title }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.order_id }}</td>
+        </tr>
+      </tbody>
+    </nz-table>
+  </div> -->
+
+<div class="row">
+  <!-- Order 1 -->
+  <div class="col-12 col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Order #12345</h5>
+        <p><strong>Date:</strong> January 15, 2025</p>
+        <p><strong>Items:</strong> 3 items</p>
+        <p><strong>Total:</strong> $50.00</p>
+        <a href="#" class="btn btn-primary">View Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order 2 -->
+  <div class="col-12 col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Order #12346</h5>
+        <p><strong>Date:</strong> January 10, 2025</p>
+        <p><strong>Items:</strong> 2 items</p>
+        <p><strong>Total:</strong> $30.00</p>
+        <a href="#" class="btn btn-primary">View Order</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order 3 -->
+  <div class="col-12 col-md-6 col-lg-4 mb-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Order #12347</h5>
+        <p><strong>Date:</strong> December 25, 2024</p>
+        <p><strong>Items:</strong> 5 items</p>
+        <p><strong>Total:</strong> $120.00</p>
+        <a href="#" class="btn btn-primary">View Order</a>
+      </div>
+    </div>
+  </div>
+</div>

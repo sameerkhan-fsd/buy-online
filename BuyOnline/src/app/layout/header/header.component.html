@@ -1,0 +1,71 @@
+<!-- <header>
+    <section> -->
+        <!-- MAIN CONTAINER -->
+        <!-- <div id="container"> -->
+            <!-- SHOP NAME -->
+            <!-- <div id="shopName"><a> <b>SHOP</b>LANE </a></div> -->
+                <!-- COLLCETIONS ON WEBSITE -->
+                <!-- <div id="collection">
+                    <div id="clothing"><a href="clothing.html"> CLOTHING </a></div>
+                    <div id="accessories"><a href="accessories.html"> ACCESSORIES </a></div>
+                </div> -->
+                <!-- SEARCH SECTION -->
+                <!-- <div id="search">
+                    <i class="fas fa-search search"></i>
+                    <input type="text" id="input" name="searchBox" placeholder="Search for Clothing and Accessories">
+                </div> -->
+                <!-- USER SECTION (CART AND USER ICON) -->
+                <!-- <div id="user">
+                    <a routerLink="/cart"> <i class="fas fa-shopping-cart"><div id="badge"> 0 </div></i></a>
+                    <a href="#"> <i class="fas fa-user-circle userIcon"></i> </a>
+                </div>
+        </div>
+
+    </section>
+</header> -->
+
+<!-- navbar -->
+<nav class = "navbar navbar-expand-lg navbar-light bg-grey py-4 fixed-top">
+    <div class = "container">
+        <a class = "navbar-brand d-flex justify-content-between align-items-center order-lg-0">
+            <!-- <img src = "images/shopping-bag-icon.png" alt = "site icon"> -->
+            <span class = "text-uppercase fw-lighter ms-2  text-light"><h2><strong>shop</strong><b>Lane</b></h2></span>
+        </a>
+
+        <div class = "order-lg-2 nav-btns">
+            <button type = "button" class = "btn position-relative">
+                <i class = "fa fa-shopping-cart" style="color:white" routerLink="/cart"></i>
+                <span class = "position-absolute top-0 start-100 translate-middle badge bg-primary">{{cartItems.length}}</span>
+            </button>
+            <button type = "button" routerLink="/login" class = "btn position-relative">
+                <i class = "fa fa-user" style="color:white"></i>
+                <span class = "position-absolute top-0 start-100 translate-middle badge bg-primary"></span>
+            </button>
+            <button type = "button" class = "btn position-relative">
+                <i class = "fa fa-search" style="color:white"></i>
+            </button>
+        </div>
+
+        <button class = "navbar-toggler border-0" type = "button" data-bs-toggle = "collapse" data-bs-target = "#navMenu">
+            <span class = "navbar-toggler-icon"></span>
+        </button>
+
+        <div class = "collapse navbar-collapse order-lg-1" id = "navMenu">
+            <ul class = "navbar-nav mx-auto text-center">
+                <li class = "nav-item px-2 py-2">
+                    <a class = "nav-link text-uppercase text-light" href = "#header">home</a>
+                </li>
+                <li class = "nav-item px-2 py-2">
+                    <a class = "nav-link text-uppercase text-light" href = "#products_heading">Accessories</a>
+                </li>
+                <li class = "nav-item px-2 py-2">
+                    <a class = "nav-link text-uppercase text-light" href = "#special">specials</a>
+                </li>
+                <li class = "nav-item px-2 py-2">
+                    <a class = "nav-link text-uppercase text-light" href = "#containerFooter">about us</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- end of navbar -->

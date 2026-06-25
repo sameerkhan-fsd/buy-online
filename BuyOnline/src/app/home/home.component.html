@@ -1,0 +1,152 @@
+  <!-- header -->
+<header id = "header" class = "vh-100 carousel slide" data-bs-ride = "carousel" style = "padding-top: 104px;">
+  <div class = "container h-100 d-flex align-items-center carousel-inner">
+      <div class = "text-center carousel-item active">
+          <h2 class = "text-capitalize text-white">best collection</h2>
+          <h1 class = "text-uppercase py-2 fw-bold text-white">new arrivals</h1>
+          <a href = "#" class = "btn mt-3 text-uppercase">shop now</a>
+      </div>
+      <div class = "text-center carousel-item">
+          <h2 class = "text-capitalize text-white">best price & offer</h2>
+          <h1 class = "text-uppercase py-2 fw-bold text-white">new season</h1>
+          <a class = "btn mt-3 text-uppercase">buy now</a>
+      </div>
+  </div>
+
+  <button class = "carousel-control-prev" type = "button" data-bs-target="#header" data-bs-slide = "prev">
+      <span class = "carousel-control-prev-icon"></span>
+  </button>
+  <button class = "carousel-control-next" type = "button" data-bs-target="#header" data-bs-slide = "next">
+      <span class = "carousel-control-next-icon"></span>
+  </button>
+</header>
+<!-- end of header -->
+
+  <section id="products" class="container mt-5">
+    <div class="row"><br><br>
+      <h1>
+
+
+      </h1>
+      <h1 id="products_heading">Latest Products</h1><br><br>
+      <div *ngFor="let product of productsList" class="col-sm-12 col-md-6 col-lg-3 my-3">
+        <div class="card p-3 rounded">
+          <img
+            class="card-img-top mx-auto"
+            src="{{product.image_url}}"
+          />
+          <div class="card-body d-flex flex-column" routerLink="/product/{{product.product_id}}" >
+            <h5 class="card-title">
+              <a>{{product.Description}}</a>
+            </h5>
+            <div class="ratings mt-auto">
+              <div>
+                <div class="fa fa-star checked"></div>
+                <div class="fa fa-star checked"></div>
+                <div class="fa fa-star checked"></div>
+                <div class="fa fa-star checked"></div>
+                <div class="fa fa-star"></div>
+              </div>
+              <span id="no_of_reviews">(5 Reviews)</span>
+            </div>
+            <p class="card-text">{{product.price}}</p>
+            <a id="view_btn" class="btn btn-block">View Details</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- <div class="col-sm-12 col-md-6 col-lg-3 my-3">
+        <div class="card p-3 rounded">
+          <img
+            class="card-img-top mx-auto"
+            src="/assets/images/products/4.jpg"
+          />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">
+              <a href="">PTron Newly Launched Tangent Sports, 60Hrs Playtime</a>
+            </h5>
+            <div class="ratings mt-auto">
+             <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-o"></i>
+              <i class="fa fa-star-o"></i>
+              <span id="no_of_reviews">(5 Reviews)</span>
+            </div>
+            <p class="card-text">$15.46</p>
+
+            <a type="button" href="#" id="view_btn" class="btn btn-block">View Details</a>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+
+    <div class="row"><br><br>
+      <h1>
+
+
+      </h1>
+      <h1 id="products_heading">Accessories</h1><br><br>
+      <div *ngFor="let product of productsList" class="col-sm-12 col-md-6 col-lg-3 my-3">
+        <div class="card p-3 rounded">
+          <img
+            class="card-img-top mx-auto"
+            src="{{product.image_url}}"
+          />
+          <div class="card-body d-flex flex-column" routerLink="/product/{{product.product_id}}" >
+            <h5 class="card-title">
+              <a>{{product.Description}}</a>
+            </h5>
+            <div class="ratings mt-auto">
+              <div class="rating-outer">
+                <div class="rating-inner"></div>
+              </div>
+              <span id="no_of_reviews">(5 Reviews)</span>
+            </div>
+            <p class="card-text">{{product.price}}</p>
+            <a id="view_btn" class="btn btn-block">View Details</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- <div class="col-sm-12 col-md-6 col-lg-3 my-3">
+        <div class="card p-3 rounded">
+          <img
+            class="card-img-top mx-auto"
+            src="/assets/images/products/4.jpg"
+          />
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">
+              <a href="">PTron Newly Launched Tangent Sports, 60Hrs Playtime</a>
+            </h5>
+            <div class="ratings mt-auto">
+             <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star"></i>
+              <i class="fa fa-star-half-o"></i>
+              <i class="fa fa-star-o"></i>
+              <span id="no_of_reviews">(5 Reviews)</span>
+            </div>
+            <p class="card-text">$15.46</p>
+
+            <a type="button" href="#" id="view_btn" class="btn btn-block">View Details</a>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section>
+
+
+  <script type="text/javascript">
+    const stars = 5;
+    const rating = 4.5;
+
+    const starPercentage = `${(rating / stars) * 100}%`;
+    
+    document.querySelector(`.rating-inner`).style.width = starPercentage; 
+    
+  </script>

@@ -1,0 +1,77 @@
+const { registerUser, loginUser, getUserProfile } = require("../service/authService");
+
+exports.login_user = (req, res, next) => {
+  const { email, password } = req.body;
+
+  console.log("email :",email);
+
+  loginUser(email, password, (err, result) => {
+    if (err) {
+      return res.status(500).json({ message: 'Internal server error' });
+    }
+    if (result === 'User not found' || result === 'Invalid credentials') {
+      return res.status(400).json({ message: result });
+    }
+    res.json({ token: result.token, userId : result.userId });
+  });
+
+
+  // loginUser({ email, password })
+  //   .then((result) => {
+  //     console.log(result);
+  //     console.log('result')
+  //     const { statusCode = 200, message, data, token } = result;
+  //     res.status(statusCode).send({ message, data, token });
+  //   })
+  //   .catch((err) => {
+  //     const { statusCode = 400, message, data } = err;
+  //     res.status(statusCode).send({ message, data }) && next(err);
+  //   });
+};
+
+exports.register_user = (req, res, next) => {
+
+  const { username, email, password } = req.body;
+  console.log('works');
+  console.log(username,email,password)
+
+  if (!username || !email || !password) {
+    return res.status(400).json({ message: 'All fields are required' });
+  }
+
+  const customerData = { username, email, password };
+
+  registerUser(customerData, (err, result) => {
+    if (err) {
+      return res.status(500).json({ message: 'Error registering customer', error: err });
+    }
+    res.status(201).json({ message: 'Customer registered successfully', result });
+  });
+
+  // registerUser({ fullName, email, password })
+  //   .then((result) => {
+  //     const { statusCode = 200, message, data, token } = result;
+  //     res.status(statusCode).send({ message, data, token });
+  //   })
+  //   .catch((err) => {
+  //     const { statusCode = 400, message, data } = err;
+  //     res.status(statusCode).send({ message, data }) && next(err);
+  //   });
+};
+
+
+// Get profile for authenticated user
+exports.getProfile=(req, res) => {
+  const userId = req.params.id;  // Get the userId from the JWT token
+
+  // Fetch user profile from the database
+  getUserProfile(userId, (err, profile) => {
+    if (err) {
+      return res.status(404).json({ message: err });
+    }
+
+    return res.status(200).json({
+      profile: profile  // Send user profile data in the response
+    });
+  });
+};
